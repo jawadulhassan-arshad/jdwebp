@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.8" type="package" method="upgrade">
+	<name>JD WebP</name>
+	<packagename>jdwebp</packagename>
+	<author>Jawad Ul Hassan</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>Copyright (C) 2020 - 2026 Jawad Ul Hassan. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<authorEmail>jawad@websysdynamics.com</authorEmail>
+	<authorUrl>https://jawadulhassan.com</authorUrl>
+	<version>4.1.0</version>
+	<packager>Jawad Ul Hassan</packager>
+	<packagerurl>https://jawadulhassan.com</packagerurl>
+	<description>Serves WebP copies of your images with the original as a fallback, and adds a WebP Image button to the editor. Both plugins are enabled on install.</description>
+	<scriptfile>script.php</scriptfile>
+	<files folder="packages">
+		<file type="plugin" id="jdwebp" group="content">plg_content_jdwebp.zip</file>
+		<file type="plugin" id="jdwebp" group="editors-xtd">plg_editors-xtd_jdwebp.zip</file>
+	</files>
+</extension>

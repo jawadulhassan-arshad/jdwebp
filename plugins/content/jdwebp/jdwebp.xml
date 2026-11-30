@@ -7,7 +7,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE</license>
 	<authorEmail>jawad@websysdynamics.com</authorEmail>
 	<authorUrl>https://jawadulhassan.com</authorUrl>
-	<version>4.0.0</version>
+	<version>4.1.0</version>
 	<description>PLG_CONTENT_JDWEBP_XML_DESCRIPTION</description>
 	<files>
 		<filename plugin="jdwebp">jdwebp.php</filename>

@@ -2,7 +2,7 @@
 
 ![Joomla 3.8 to 6](https://img.shields.io/badge/Joomla-3.8%20%7C%204%20%7C%205%20%7C%206-1A3867) ![PHP 5.6+](https://img.shields.io/badge/PHP-5.6%2B-777BB4) ![License GPL-2.0+](https://img.shields.io/badge/License-GPL--2.0%2B-green)
 
-A Joomla content plugin that serves WebP versions of your images. It converts each image to WebP the first time it is shown, saves the copy next to the original, and outputs a `<picture>` element. Browsers load the smaller WebP file, and anything that can't falls back to the original image.
+A Joomla extension that serves WebP versions of your images, with a **WebP Image** button in the article editor to insert them. It converts each image to WebP the first time it is shown, saves the copy next to the original, and outputs a `<picture>` element. Browsers load the smaller WebP file, and anything that can't falls back to the original image.
 
 ## Requirements
 
@@ -15,13 +15,29 @@ One package works on every supported Joomla version. It uses only core classes t
 
 ## Install
 
-1. Download `jdwebp.zip` from the [Releases](../../releases) page, or zip the files in this repository.
+1. Download `pkg_jdwebp-4.1.0.zip` from the [Releases](../../releases) page, or build it with `./build.sh`.
 2. In Joomla go to **System > Install > Extensions** (Joomla 3: **Extensions > Manage > Install**) and upload the zip.
-3. Go to **System > Manage > Plugins** (Joomla 3: **Extensions > Plugins**), search for **Content - JD WebP** and enable it.
+3. That's it. The package installs and enables two plugins:
+   - **Content - JD WebP** converts images and outputs the WebP markup.
+   - **Button - JD WebP** adds the WebP Image button under the editor.
+
+Upgrading from 3.0 or 4.0: install the package over it. Your settings and tags keep working.
+
+## Editor button
+
+Click **WebP Image** under the article editor to open the picker.
+
+![The WebP Image dialog](docs/editor-button.png)
+
+- Browse or search every JPG, PNG and GIF in your `images` folder, newest first. Double click an image to insert it straight away.
+- Or type any image path or full URL of your site.
+- Add alt text, check the shortcode preview and click **Insert**.
+
+The button shows for users who can create or edit articles, in the backend and in frontend editing. It works with TinyMCE, CodeMirror and the plain textarea editor. You can change the folder it lists in the **Button - JD WebP** plugin settings.
 
 ## Use
 
-Write the tag anywhere in an article or other content:
+Use the editor button, or write the tag yourself anywhere in an article or other content:
 
 ```
 {jdwebp images/headers/maple.jpg}
@@ -58,6 +74,11 @@ Write the tag anywhere in an article or other content:
 
 ## Changelog
 
+### 4.1.0
+- New **WebP Image** editor button with an image picker, search, alt text and a live shortcode preview
+- Now installed as one package (`pkg_jdwebp`) that enables both plugins
+- Paths with commas are supported (the button encodes them as `%2C`)
+
 ### 4.0.0
 - One package for Joomla 3.8+, 4, 5 and 6
 - Outputs `<picture>` with a WebP source and the original as fallback, so page caching and CDNs work correctly
@@ -79,6 +100,15 @@ Write the tag anywhere in an article or other content:
 - **No `.webp` files appear.** Make sure the image folder is writable and that GD has WebP support (System > System Information > PHP Information, look for "WebP Support" under gd).
 - **A new quality setting has no effect.** Existing copies are reused. Delete the `.webp` files to rebuild them.
 - **Images from another website are not converted.** Only images stored on your own site can be converted.
+
+## Project layout
+
+```
+plugins/content/jdwebp/        Content plugin (conversion and output)
+plugins/editors-xtd/jdwebp/    Editor button plugin and its JavaScript
+pkg_jdwebp.xml, script.php     Package manifest and installer script
+build.sh                       Builds dist/pkg_jdwebp-<version>.zip
+```
 
 ## Contributing
 
