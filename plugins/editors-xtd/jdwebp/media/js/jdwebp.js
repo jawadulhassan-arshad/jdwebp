@@ -134,7 +134,28 @@
     state = null;
   }
 
+  function getConfig(editorId) {
+    var base = (window.Joomla && typeof window.Joomla.getOptions === 'function')
+      ? window.Joomla.getOptions('plg_editors-xtd_jdwebp') : null;
+    var config = {};
+    var key;
+    base = base || {};
+    for (key in base) {
+      if (Object.prototype.hasOwnProperty.call(base, key)) { config[key] = base[key]; }
+    }
+    config.editor = editorId;
+    config.root = config.root || '/';
+    return config;
+  }
+
+  /**
+   * Open the dialog. Takes the editor id (from the editor button), or a full
+   * config object.
+   */
   function open(config) {
+    if (typeof config === 'string') {
+      config = getConfig(config);
+    }
     close();
     addStyles();
 

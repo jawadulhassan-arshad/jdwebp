@@ -66,7 +66,6 @@ class PlgEditorsXtdJdwebp extends CMSPlugin
 		HTMLHelper::_('script', 'plg_editors-xtd_jdwebp/jdwebp.js', array('version' => 'auto', 'relative' => true));
 
 		$config = array(
-			'editor'  => (string) $name,
 			'ajax'    => Uri::base(true) . '/index.php?option=com_ajax&group=editors-xtd&plugin=jdwebp&format=json&'
 				. Session::getFormToken() . '=1',
 			'root'    => rtrim(Uri::root(true), '/') . '/',
@@ -88,19 +87,28 @@ class PlgEditorsXtdJdwebp extends CMSPlugin
 			),
 		);
 
-		$onclick = 'if(window.JdWebp){JdWebp.open(' . json_encode($config) . ');}return false;';
+		// Shared settings for every editor on the page, read with Joomla.getOptions().
+		$app      = Factory::getApplication();
+		$document = method_exists($app, 'getDocument') && $app->getDocument() ? $app->getDocument() : Factory::getDocument();
+		$document->addScriptOptions('plg_editors-xtd_jdwebp', $config);
+
+		/*
+		 * The onclick code is printed raw inside a double quoted HTML attribute by the
+		 * button layout, and run with new Function() by the TinyMCE "CMS Content" menu
+		 * (Joomla 4+). So it must not contain double quotes or HTML special characters.
+		 */
+		$editorId = preg_replace('/[^A-Za-z0-9_\-\.:\[\]]/', '', (string) $name);
+		$onclick  = "if(window.JdWebp){JdWebp.open('" . $editorId . "');}return false;";
 
 		$button = new CMSObject;
 		$button->set('modal', false);
 		$button->set('class', 'btn');
 		$button->set('link', '#');
 		$button->set('text', Text::_('PLG_EDITORS-XTD_JDWEBP_BUTTON'));
-		$button->set('title', Text::_('PLG_EDITORS-XTD_JDWEBP_BUTTON_TITLE'));
 		$button->set('name', 'image');
 		$button->set('icon', 'image');
 
-		// Every Joomla version prints onclick inside double quotes without escaping it.
-		$button->set('onclick', htmlspecialchars($onclick, ENT_QUOTES, 'UTF-8'));
+		$button->set('onclick', $onclick);
 
 		return $button;
 	}

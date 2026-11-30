@@ -25,7 +25,11 @@ Upgrading from 3.0 or 4.0: install the package over it. Your settings and tags k
 
 ## Editor button
 
-Click **WebP Image** under the article editor to open the picker.
+Click **WebP Image** in the article editor to open the picker. Where you find it depends on the editor:
+
+- **TinyMCE on Joomla 4, 5 and 6:** open the **CMS Content** menu in the editor toolbar.
+- **TinyMCE on Joomla 3:** it's a button in the editor toolbar.
+- **CodeMirror or no editor:** it's a button under the editor.
 
 ![The WebP Image dialog](docs/editor-button.png)
 
@@ -33,7 +37,7 @@ Click **WebP Image** under the article editor to open the picker.
 - Or type any image path or full URL of your site.
 - Add alt text, check the shortcode preview and click **Insert**.
 
-The button shows for users who can create or edit articles, in the backend and in frontend editing. It works with TinyMCE, CodeMirror and the plain textarea editor. You can change the folder it lists in the **Button - JD WebP** plugin settings.
+The button shows for users who can create or edit articles, in the backend and in frontend editing. You can change the folder it lists in the **Button - JD WebP** plugin settings.
 
 ## Use
 
@@ -100,6 +104,17 @@ Use the editor button, or write the tag yourself anywhere in an article or other
 - **No `.webp` files appear.** Make sure the image folder is writable and that GD has WebP support (System > System Information > PHP Information, look for "WebP Support" under gd).
 - **A new quality setting has no effect.** Existing copies are reused. Delete the `.webp` files to rebuild them.
 - **Images from another website are not converted.** Only images stored on your own site can be converted.
+
+## Tested on
+
+| Joomla | Editor | Result |
+|---|---|---|
+| 6.2.1 | TinyMCE, CodeMirror | Pass |
+| 5.4.5 | TinyMCE | Pass |
+| 4.4.14 | TinyMCE | Pass |
+| 3.10.12 | TinyMCE | Pass |
+
+Each test installs the package, inserts an image with the button, saves the article and checks that the front end serves the WebP file. All tests ran on PHP 8.3.
 
 ## Project layout
 
