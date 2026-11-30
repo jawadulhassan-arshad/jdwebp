@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.8" type="plugin" group="editors-xtd" method="upgrade">
+	<name>plg_editors-xtd_jdwebp</name>
+	<author>Jawad Ul Hassan</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>Copyright (C) 2020 - 2026 Jawad Ul Hassan. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<authorEmail>jawad@websysdynamics.com</authorEmail>
+	<authorUrl>https://jawadulhassan.com</authorUrl>
+	<version>4.1.0</version>
+	<description>PLG_EDITORS-XTD_JDWEBP_XML_DESCRIPTION</description>
+	<files>
+		<filename plugin="jdwebp">jdwebp.php</filename>
+	</files>
+	<media destination="plg_editors-xtd_jdwebp" folder="media">
+		<folder>js</folder>
+	</media>
+	<languages>
+		<language tag="en-GB">en-GB.plg_editors-xtd_jdwebp.ini</language>
+		<language tag="en-GB">en-GB.plg_editors-xtd_jdwebp.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="folder"
+					type="text"
+					label="PLG_EDITORS-XTD_JDWEBP_FIELD_FOLDER_LABEL"
+					description="PLG_EDITORS-XTD_JDWEBP_FIELD_FOLDER_DESC"
+					default="images"
+					filter="path"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
